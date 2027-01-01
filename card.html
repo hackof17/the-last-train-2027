@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050f28" />
+    <title>冬夜序曲 · 2027 新年快乐</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/star.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main id="night">
+      <canvas id="landscape" aria-hidden="true"></canvas>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <canvas id="globe" aria-label="雪景球里的钟楼小镇与环行火车"></canvas>
+      <canvas id="flakes" aria-hidden="true"></canvas>
+      <header>
+        <div class="brand"><img src="./assets/star.svg" alt="" />冬夜序曲</div>
+        <div class="controls">
+          <button id="music" type="button" title="播放音乐" aria-label="播放音乐" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 17V6l11-2v11M9 9l11-2" />
+              <ellipse cx="6" cy="17.5" rx="3.1" ry="2.5" transform="rotate(-20 6 17.5)" />
+              <ellipse cx="17" cy="15.5" rx="3.1" ry="2.5" transform="rotate(-20 17 15.5)" />
+            </svg>
+            <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button id="fullscreen" type="button" title="进入全屏" aria-label="进入全屏">
+            <svg viewBox="0 0 24 24">
+              <path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />
+              <path class="shrink" d="M4 9h5V4M15 4v5h5M9 20v-5H4m16 0h-5v5" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section class="greeting" aria-label="2027 新年快乐">
+        <p class="english" lang="en"><span></span>HAPPY NEW YEAR<span></span></p>
+        <h1>
+          <svg class="year" viewBox="0 0 458 150" role="img" aria-label="2027">
+            <defs>
+              <linearGradient id="leaf" x2="0" y2="1">
+                <stop stop-color="#ffefbd" />
+                <stop offset=".2" stop-color="#fff6d5" />
+                <stop offset=".47" stop-color="#f9d48e" />
+                <stop offset=".7" stop-color="#ce8940" />
+                <stop offset=".89" stop-color="#ffdc93" />
+                <stop offset="1" stop-color="#ffebbb" />
+              </linearGradient>
+              <path
+                id="two"
+                d="M6 130C44 96 76 71 76 39C76 18 66 9 49 9C31 9 20 19 20 28C20 33 29 33 29 42C29 48 24 53 18 53C11 53 7 48 7 40C7 21 25 4 52 4C77 4 97 15 97 39C97 69 63 87 18 121L74 121C90 121 94 114 100 98L104 99L97 139H5Z"
+              />
+              <path
+                id="zero"
+                fill-rule="evenodd"
+                d="M166 4C198 4 217 33 217 72C217 112 195 142 165 142C133 142 114 113 114 73C114 33 136 4 166 4ZM165 9C144 9 136 35 136 71C136 110 145 137 166 137C187 137 195 110 195 74C195 36 186 9 165 9Z"
+              />
+              <path
+                id="seven"
+                d="M351 7H451V13C429 47 399 91 394 140C392 145 376 146 373 141C376 110 410 64 441 24H375C358 24 353 35 348 50L344 49Z"
+              />
+              <g id="date">
+                <use href="#two" />
+                <use href="#zero" />
+                <use href="#two" x="222" />
+                <use href="#seven" />
+              </g>
+              <filter id="grain">
+                <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch" />
+                <feColorMatrix type="saturate" values="0" />
+                <feComposite in2="SourceGraphic" operator="in" />
+              </filter>
+            </defs>
+            <use href="#date" fill="url(#leaf)" stroke="#ffebae" stroke-width=".95" />
+            <use href="#date" filter="url(#grain)" opacity=".26" style="mix-blend-mode: overlay" />
+          </svg>
+          <span class="glint one"></span><span class="glint two"></span>
+          <span class="han">新年快乐</span>
+        </h1>
+        <p class="wish" aria-live="polite">愿岁岁常欢愉，年年皆胜意</p>
+        <button type="button" id="celebrate">
+          <svg viewBox="0 0 28 28">
+            <g id="ray"><path d="M14 11V6M14 3.3v-.9M11.6 8.5l-1.4-3.3" /></g>
+            <use href="#ray" transform="rotate(45 14 14)" />
+            <use href="#ray" transform="rotate(90 14 14)" />
+            <use href="#ray" transform="rotate(135 14 14)" />
+            <use href="#ray" transform="rotate(180 14 14)" />
+            <use href="#ray" transform="rotate(225 14 14)" />
+            <use href="#ray" transform="rotate(270 14 14)" />
+            <use href="#ray" transform="rotate(315 14 14)" />
+            <circle cx="14" cy="14" r="1" fill="currentColor" />
+          </svg>
+          绽放烟花
+        </button>
+      </section>
+      <div
+        class="touch"
+        role="slider"
+        tabindex="0"
+        aria-label="旋转雪景球"
+        aria-valuemin="0"
+        aria-valuemax="360"
+        aria-valuenow="0"
+        aria-describedby="hint"
+      ></div>
+      <div id="hint">
+        <svg viewBox="0 0 32 18">
+          <path d="M7 4C-3 7 2 14 15 14S35 7 25 4M10 10l5 4-5 3" />
+          <circle cx="16" cy="6" r="4.6" /></svg
+        >拖动旋转雪景球
+      </div>
+      <audio id="score" loop preload="none" src="./assets/winter.mp3"></audio>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

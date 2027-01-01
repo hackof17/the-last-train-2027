@@ -1,0 +1,441 @@
+@font-face {
+  font-family: Song;
+  src: url(../assets/song.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url('../assets/cormorant.woff2') format('woff2');
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #050f28;
+  color: #fff4dd;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+#night {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(#040c23, #0a2e57 64%, #11365a);
+  user-select: none;
+  -webkit-user-select: none;
+}
+canvas,
+header,
+.touch,
+#hint,
+.greeting {
+  position: absolute;
+}
+canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#globe,
+.touch,
+#hint {
+  inset: auto;
+  left: var(--gx);
+  top: var(--gy);
+  transform: translate(-50%, -50%);
+}
+#globe {
+  width: calc(var(--r) * 2.3);
+  height: calc(var(--r) * 2.3);
+}
+.touch {
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2.14);
+  border-radius: 50% 50% 32% 32%;
+  cursor: grab;
+  touch-action: none;
+}
+.touch:active {
+  cursor: grabbing;
+}
+button {
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  font: inherit;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+.touch:focus-visible {
+  outline: 2px solid #fbe0a3;
+  outline-offset: 5px;
+}
+button svg,
+#hint svg {
+  display: block;
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  top: max(env(safe-area-inset-top), 4.5vh);
+  left: 4.5%;
+  width: 91%;
+  pointer-events: none;
+  z-index: 2;
+}
+.brand,
+.controls,
+.controls button,
+#celebrate,
+#hint,
+.english {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand {
+  gap: 12px;
+  letter-spacing: 0.19em;
+  font:
+    500 clamp(17px, 1.43vw, 23px) Song,
+    serif;
+  color: #ffe3ab;
+}
+.brand img {
+  width: 1.95em;
+  filter: drop-shadow(0 0 9px #ffbc5e44);
+}
+.controls {
+  gap: 14px;
+  pointer-events: auto;
+}
+.controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #fbebc854;
+  border-radius: 50%;
+  color: #ffebc8;
+  background: #08183259;
+  transition: 0.3s;
+}
+.controls button:hover,
+.controls button[aria-pressed='true'] {
+  color: #ffe2a6;
+  border-color: #ffe2a6a8;
+  background: #eca35717;
+  box-shadow: 0 0 22px #ffc56926;
+}
+.bars,
+.shrink,
+.full .expand,
+#music[aria-pressed='true'] svg {
+  display: none;
+}
+.full .shrink {
+  display: block;
+}
+#music[aria-pressed='true'] .bars {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.bars i {
+  width: 2px;
+  background: currentColor;
+  height: 16px;
+  animation: beat 0.85s infinite ease-in-out alternate;
+}
+.bars i:nth-child(2) {
+  animation-delay: -0.6s;
+}
+.bars i:nth-child(3) {
+  animation-delay: -0.9s;
+}
+.bars i:nth-child(4) {
+  animation-delay: -0.3s;
+}
+@keyframes beat {
+  0% {
+    transform: scaleY(0.22);
+  }
+  100% {
+    transform: scaleY(1.1);
+  }
+}
+.greeting {
+  top: 49.6%;
+  left: 25.4%;
+  transform: translate(-50%, -50%);
+  width: min(33vw, 55vh);
+  text-align: center;
+  pointer-events: none;
+  container-type: inline-size;
+}
+h1,
+p {
+  padding: 0;
+  margin: 0;
+  font-weight: 400;
+}
+.english {
+  font:
+    500 4.12cqw/1.3 Cormorant,
+    serif;
+  color: #ffe2ac;
+  letter-spacing: 0.27em;
+  gap: 4.4cqw;
+  white-space: nowrap;
+}
+.english span {
+  display: block;
+  width: 12cqw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ecc686);
+  position: relative;
+}
+.english span:after {
+  position: absolute;
+  content: '';
+  background: #ffe2aa;
+  width: 1.12cqw;
+  height: 1.12cqw;
+  right: 0;
+  top: 50%;
+  transform: translate(0, -50%) rotate(45deg);
+}
+.english span:last-of-type {
+  transform: rotate(180deg);
+}
+h1 {
+  position: relative;
+  margin: 5.5cqw auto 0;
+  font-family: Song, serif;
+  color: #ffe7b7;
+}
+.year {
+  width: 100%;
+  overflow: visible;
+  display: block;
+  filter: drop-shadow(0 3px 14px #ffa93c27);
+}
+.han {
+  display: block;
+  font-size: 11.7cqw;
+  line-height: 1.3;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  margin: 5.1cqw 0 0;
+  text-shadow: 0 0 22px #ffa94739;
+}
+.wish {
+  font:
+    400 clamp(14px, 3.85cqw, 23px) / 1.7 Song,
+    serif;
+  letter-spacing: 0.14em;
+  color: #f2f3ff;
+  margin-top: 4.2cqw;
+  text-shadow: 0 1px 8px #001433;
+}
+#celebrate {
+  pointer-events: auto;
+  margin: 9.3cqw auto 0;
+  border-radius: 50px;
+  gap: 0.78em;
+  letter-spacing: 0.17em;
+  font-size: clamp(14px, 3.65cqw, 22px);
+  font-weight: 500;
+  padding: 0 2.05em;
+  height: 3.26em;
+  color: #432808;
+  background: linear-gradient(116deg, #ebbc74, #ffebba 47%, #edbf76);
+  box-shadow:
+    inset 0 1px 1px #fff9e4,
+    0 0 30px #feae4033,
+    0 4px 14px #010d22aa;
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+#celebrate:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 1px #fff9e4,
+    0 0 40px #feae4066,
+    0 5px 14px #010d2288;
+}
+#celebrate:active {
+  transform: scale(0.96);
+}
+#celebrate svg {
+  width: 1.55em;
+  stroke-width: 1.45;
+}
+.glint {
+  width: 12cqw;
+  height: 12cqw;
+  position: absolute;
+  pointer-events: none;
+  animation: pulse 4s ease-in-out infinite;
+  background: radial-gradient(circle, #fff 0%, #feba4677 8%, transparent 65%);
+  mix-blend-mode: plus-lighter;
+}
+.glint:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(40deg, transparent 10%, white 50%, transparent 90%);
+  clip-path: polygon(50% 0, 54% 45%, 100% 50%, 54% 54%, 50% 100%, 46% 54%, 0% 50%, 46% 45%);
+}
+.one {
+  left: 8%;
+  top: -8.5%;
+}
+.two {
+  right: 6%;
+  top: 35%;
+  animation-delay: -2.1s;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(0.95) rotate(8deg);
+  }
+  42% {
+    opacity: 0.08;
+    transform: scale(0.23) rotate(-10deg);
+  }
+}
+#hint {
+  pointer-events: none;
+  top: calc(var(--gy) + 1.34 * var(--r));
+  white-space: nowrap;
+  color: #dfebffdc;
+  letter-spacing: 0.16em;
+  gap: 12px;
+  font-size: 13px;
+  text-shadow: 0 1px 5px #000c25;
+  transition: opacity 0.55s;
+}
+#hint svg {
+  width: 29px;
+  stroke-width: 1.3;
+}
+.used #hint {
+  opacity: 0;
+}
+@media (max-aspect-ratio: 1/1) {
+  header {
+    top: max(calc(env(safe-area-inset-top) + 8px), 2.8vh);
+    width: 89%;
+    left: 5.5%;
+  }
+  .controls {
+    gap: 10px;
+  }
+  .controls button {
+    width: 36px;
+    height: 36px;
+  }
+  .controls svg {
+    width: 18px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .greeting {
+    top: 22.4%;
+    left: 50%;
+    width: min(62vw, 29.8vh);
+  }
+  .english {
+    font-size: 4.6cqw;
+  }
+  h1 {
+    margin-top: 3.7cqw;
+  }
+  .han {
+    font-size: 12.5cqw;
+    margin-top: 3.1cqw;
+  }
+  .wish {
+    font-size: clamp(12px, 5.4cqw, 20px);
+    margin-top: 3.1cqw;
+    letter-spacing: 0.1em;
+  }
+  #celebrate {
+    position: absolute;
+    top: calc(68.4dvh + 50%);
+    left: 50%;
+    translate: -50% -50%;
+    margin: 0;
+    font-size: clamp(14px, 1.85vh, 20px);
+    white-space: nowrap;
+  }
+  #hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.static #globe {
+  background: center / contain no-repeat url(../assets/globe.webp);
+}
+.static .touch {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .brand {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .controls button {
+    width: 34px;
+    height: 34px;
+  }
+  .controls button svg {
+    width: 17px;
+  }
+  header {
+    top: 3%;
+  }
+  .greeting {
+    width: min(32vw, 48vh);
+    top: 53%;
+  }
+  .wish {
+    font-size: clamp(10px, 3.25vh, 14px);
+  }
+  #celebrate {
+    font-size: clamp(11px, 3vh, 14px);
+    margin-top: 6cqw;
+    height: 2.95em;
+  }
+  #hint {
+    font-size: 10px;
+  }
+}

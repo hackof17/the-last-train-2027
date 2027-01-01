@@ -1,0 +1,22 @@
+# Dependencies and local build output
+node_modules/
+dist/
+output/
+.playwright-cli/
+.vite/
+coverage/
+*.log
+
+# Rendered films, bundled HTML and archives are distributed in Releases.
+/新年快乐2027.html
+/最后一班车_新年短片.html
+/*.mp4
+/*.zip
+
+# Private settings and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
